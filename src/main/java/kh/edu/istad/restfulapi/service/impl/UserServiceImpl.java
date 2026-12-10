@@ -50,12 +50,19 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponse createUser(CreateUserRequest request) {
 
+        if (userRepository.existsByUsername(request.username())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
+        }
+
+
+        // transfer or map dto to entity
         User newUser = userMapper.fromCreateUserRequest(request);
-        newUser.setIsActive(Boolean.TRUE);
+        newUser.setIsActive(true);
 
-        userRepository.save(newUser);
+        // save into database
+        User savedUser = userRepository.save(newUser);
 
-        return userMapper.toUserResponse(newUser);
+        return userMapper.toUserResponse(savedUser);
 
     }
 
@@ -80,4 +87,7 @@ public class UserServiceImpl implements UserService {
         return userRepository.findAll(pageable)
                 .map(userMapper::toUserResponse);
     }
+
+
+
 }
