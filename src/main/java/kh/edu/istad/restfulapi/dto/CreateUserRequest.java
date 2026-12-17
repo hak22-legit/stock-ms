@@ -1,9 +1,21 @@
 package kh.edu.istad.restfulapi.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 public record CreateUserRequest(
+
+    @NotBlank
+    @Size(min = 2, max = 40)
     String name,
+
+    @NotBlank
+    @Size(min = 5, max = 40)
     String username,
-    String isActive
+
+    @NotBlank
+    @Size(min = 12, max = 50)
+    String password
 
 ) {
 

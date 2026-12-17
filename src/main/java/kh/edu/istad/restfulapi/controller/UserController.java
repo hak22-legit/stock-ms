@@ -3,6 +3,7 @@ package kh.edu.istad.restfulapi.controller;
 
 
 import jakarta.persistence.PostUpdate;
+import jakarta.validation.Valid;
 import kh.edu.istad.restfulapi.dto.CreateUserRequest;
 import kh.edu.istad.restfulapi.dto.UserResponse;
 import kh.edu.istad.restfulapi.dto.UserUpdateRequest;
@@ -42,7 +43,7 @@ public class UserController {
     }
 
     @PostMapping
-    public UserResponse createUser(@RequestBody CreateUserRequest createUserRequest) {
+    public UserResponse createUser(@Valid @RequestBody CreateUserRequest createUserRequest) {
         return userService.createUser(createUserRequest);
     }
 

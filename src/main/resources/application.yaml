@@ -16,5 +16,5 @@ spring:
       hibernate:
         format_sql: true
 server:
-  port: 1212
+  port: 4141
 
