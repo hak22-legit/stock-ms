@@ -1,9 +1,10 @@
+
 spring:
   application:
-    name: restful-api
+    name: stock-ms
   # configure datasource
   datasource:
-    url: jdbc:postgresql://localhost:5432/m2-db
+    url: jdbc:postgresql://localhost:5432/m2_stockms_db
     username: postgres
     password: 1234
     driver-class-name: org.postgresql.Driver
@@ -16,5 +17,11 @@ spring:
       hibernate:
         format_sql: true
 server:
-  port: 1212
+  port: 18080
+
+logging:
+  level:
+    kh.edu.istad.stockms: DEBUG
+    org.springframework.boot.autoconfigure: ERROR
+
 
